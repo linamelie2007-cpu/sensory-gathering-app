@@ -72,7 +72,7 @@
         }
 
         /* 階段 2～5 */
-        .sub-stage { padding: calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 24px); justify-content: space-between; flex: 1; }
+        .sub-stage { padding: calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 22px); justify-content: space-between; flex: 1; }
         .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .top-actions { display: flex; gap: 12px; align-items: center; }
         .meta-header { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-light); text-align: right; font-family: var(--font-mono); }
@@ -96,34 +96,73 @@
         .video-element { width: 100%; height: 100%; object-fit: cover; }
         .shutter-btn { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--text-dark); background: transparent; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
         .shutter-btn-inner { width: 48px; height: 48px; border-radius: 50%; background: var(--text-dark); }
-        .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .palette-card { width: 230px; height: 320px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+
+        /* 階段 4：色票與散文籤詩 */
+        .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 10px 0; }
+        .palette-card { width: 224px; height: 276px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
         .palette-tier { width: 100%; background-size: cover; background-position: center; }
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
         .t-20 { height: 20%; background-color: #B25A38; }
-        .palette-meta { width: 230px; margin-top: 10px; display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
-        .action-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; }
-        .action-btn { background: none; border: none; border-bottom: 1px solid var(--text-dark); padding: 6px 2px; font-family: var(--font-serif); font-size: 0.82rem; cursor: pointer; }
-        .end-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+        .palette-meta { width: 224px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
+
+        .poem-slip {
+            width: 268px;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-left: 1.5px solid rgba(59, 59, 56, 0.45);
+            background: rgba(255, 255, 255, 0.36);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .poem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.64rem;
+            color: var(--text-light);
+            letter-spacing: 0.1em;
+        }
+        .poem-prose {
+            font-size: 0.84rem;
+            line-height: 1.75;
+            color: var(--text-dark);
+            font-weight: 300;
+            outline: none;
+        }
+        .poem-oracle {
+            align-self: flex-start;
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            color: var(--text-dark);
+            padding: 2px 8px;
+            border: 1px solid rgba(59, 59, 56, 0.55);
+            transform: rotate(-0.8deg);
+            outline: none;
+        }
+
+        .action-row { display: flex; justify-content: space-between; gap: 18px; margin-top: 12px; }
+        .action-btn { background: none; border: none; border-bottom: 1px solid var(--text-dark); padding: 5px 2px; font-family: var(--font-serif); font-size: 0.8rem; cursor: pointer; }
+        .end-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
 
         /* 標本冊列表 */
-        .archive-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; align-content: start; }
+        .archive-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0; align-content: start; }
         .archive-card { border: 1px solid #C9C8C3; background: rgba(255,255,255,0.45); padding: 8px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
-        .archive-mini { width: 100%; height: 132px; display: flex; flex-direction: column; overflow: hidden; }
+        .archive-mini { width: 100%; height: 122px; display: flex; flex-direction: column; overflow: hidden; }
         .archive-mini div { width: 100%; background-size: cover; background-position: center; }
         .archive-mini .m-50 { height: 50%; }
         .archive-mini .m-30 { height: 30%; }
         .archive-mini .m-20 { height: 20%; }
         .archive-date { font-size: 0.64rem; font-family: var(--font-mono); color: var(--text-light); }
-        .archive-tag { font-size: 0.72rem; color: var(--text-dark); line-height: 1.4; }
+        .archive-tag { font-size: 0.7rem; color: var(--text-dark); line-height: 1.45; }
         .archive-empty { grid-column: 1 / -1; text-align: center; color: var(--text-light); font-size: 0.88rem; margin-top: 48px; line-height: 1.8; }
 
         /* 燈箱檢視 */
         .modal-backdrop { position: fixed; inset: 0; background: rgba(30, 30, 28, 0.72); display: none; align-items: center; justify-content: center; z-index: 120; padding: 20px; }
         .modal-backdrop.active { display: flex; }
-        .modal-box { width: 100%; max-width: 340px; background: var(--bg-color); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-        .modal-actions { display: flex; justify-content: space-between; gap: 10px; }
+        .modal-box { width: 100%; max-width: 340px; background: var(--bg-color); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+        .modal-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
     </style>
 </head>
 <body>
@@ -182,7 +221,7 @@
             <div class="meta-header" onclick="triggerFallback()">TOUCH TO SNAP (OR UPLOAD)</div>
         </div>
 
-        <!-- 階段 4：色票結果 -->
+        <!-- 階段 4：色票與散文籤詩結果 -->
         <div class="stage sub-stage" id="stage-4">
             <div class="top-bar">
                 <button class="text-link-btn" onclick="openArchive('stage-4')">標本冊 (<span id="stage4-count">0</span>)</button>
@@ -198,7 +237,17 @@
                     <div id="current-date">2026.12.21</div>
                     <div id="palette-tags">50% 陰影 · 30% 織物 · 20% 微光</div>
                 </div>
-                <div class="action-row" style="width:230px;">
+
+                <div class="poem-slip">
+                    <div class="poem-header">
+                        <span id="slip-no">空間小籤 · No. 01</span>
+                        <button class="text-link-btn" style="font-size:0.68rem;" onclick="regenerateSlip()">換一句</button>
+                    </div>
+                    <div class="poem-prose" id="poem-prose" contenteditable="true" title="輕觸可微調文字"></div>
+                    <div class="poem-oracle" id="poem-oracle" contenteditable="true"></div>
+                </div>
+
+                <div class="action-row">
                     <button class="action-btn" onclick="downloadCard()">下載圖卡</button>
                     <button class="action-btn" id="save-btn" onclick="saveToLocal()">收進標本冊</button>
                 </div>
@@ -223,13 +272,15 @@
     <!-- 單筆標本檢視 -->
     <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()">
         <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="palette-card" style="width:100%;height:280px;box-shadow:none;">
+            <div class="palette-card" style="width:100%;height:240px;box-shadow:none;">
                 <div class="palette-tier t-50" id="modal-t1"></div>
                 <div class="palette-tier t-30" id="modal-t2"></div>
                 <div class="palette-tier t-20" id="modal-t3"></div>
             </div>
             <div class="archive-date" id="modal-date"></div>
-            <div class="archive-tag" id="modal-tags"></div>
+            <div class="archive-tag" id="modal-tags" style="color:#8A8A84;"></div>
+            <div class="poem-prose" id="modal-prose" style="font-size:0.82rem;"></div>
+            <div class="poem-oracle" id="modal-oracle"></div>
             <div class="modal-actions">
                 <button class="action-btn" style="color:#8C3B2B;border-color:#8C3B2B;" onclick="deleteCurrentSpecimen()">刪除這筆</button>
                 <button class="action-btn" onclick="closeModal()">關閉</button>
@@ -238,7 +289,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sensory_archive_v1';
+        const STORAGE_KEY = 'sensory_archive_v2';
         const CLUE_POOLS = {
             1: [
                 { text: "觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。", tag: "陰影" },
@@ -272,11 +323,22 @@
             ]
         };
 
+        const ORACLE_LINES = [
+            "宜慢行 · 忌急躁",
+            "宜留白 · 忌填滿",
+            "宜觸物 · 忌遠觀",
+            "宜靜坐 · 忌多思",
+            "宜近看 · 忌趕路",
+            "宜順光 · 忌刺眼",
+            "宜微涼 · 忌喧嘩",
+            "宜無為 · 忌苛求"
+        ];
+
         let currentTargetItem = 1, stream = null, roundCount = 0, currentStage = 'stage-1', prevArchiveStage = 'stage-1';
         let capturedImages = { 1: null, 2: null, 3: null };
         let lastIndexes = { 1: -1, 2: -1, 3: -1 };
         let activeClues = { 1: null, 2: null, 3: null };
-        let savedThisRound = false, activeModalId = null;
+        let savedThisRound = false, activeModalId = null, slipSeed = 0;
 
         function getArchive() {
             try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
@@ -337,17 +399,8 @@
             switchStage('stage-2');
         }
 
-        function continueNextChallenge() {
-            stopCameraStream();
-            startNewRound();
-        }
-
-        function returnHome() {
-            stopCameraStream();
-            resetRoundSlots();
-            switchStage('stage-1');
-        }
-
+        function continueNextChallenge() { stopCameraStream(); startNewRound(); }
+        function returnHome() { stopCameraStream(); resetRoundSlots(); switchStage('stage-1'); }
         function toggleDimMode() { document.getElementById('dim-overlay').classList.toggle('active'); }
         function stopCameraStream() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
         function cancelCamera() { stopCameraStream(); switchStage('stage-2'); }
@@ -393,25 +446,89 @@
             return `50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`;
         }
 
-        function showPalette() {
+        function analyzeTone(dataUrl) {
+            return new Promise(resolve => {
+                if (!dataUrl) return resolve({ mood: '靜默', warm: false });
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = 24; c.height = 24;
+                    const ctx = c.getContext('2d');
+                    ctx.drawImage(img, 0, 0, 24, 24);
+                    const d = ctx.getImageData(0, 0, 24, 24).data;
+                    let r = 0, g = 0, b = 0, count = d.length / 4;
+                    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i+1]; b += d[i+2]; }
+                    r /= count; g /= count; b /= count;
+                    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const mood = luma < 95 ? '沉靜' : luma > 180 ? '微亮' : '柔和';
+                    resolve({ mood, warm: r - b > 14 });
+                };
+                img.onerror = () => resolve({ mood: '柔和', warm: false });
+                img.src = dataUrl;
+            });
+        }
+
+        async function buildProseAndOracle() {
+            const t1 = activeClues[1].tag, t2 = activeClues[2].tag, t3 = activeClues[3].tag;
+            const tone1 = await analyzeTone(capturedImages[1]);
+            const tone3 = await analyzeTone(capturedImages[3]);
+            const tempWord = tone3.warm ? '一點微溫' : '一絲清涼';
+
+            const templates = [
+                `這片${tone1.mood}的${t1}接住了半個房間，指尖還留著${t2}的餘韻；角落那抹${t3}，替此刻存下${tempWord}。`,
+                `先是${t1}把視線慢慢放輕，再由${t2}托住日常的重量；最後停在${t3}上，像替午後留下${tempWord}。`,
+                `空間把一半的呼吸交給了${t1}，用${t2}記住手的溫度，只在極小的${t3}裡，藏進${tempWord}。`,
+                `不急著看清整間屋子，只收下這塊${tone1.mood}的${t1}、一段${t2}，以及恰好落在${t3}上的${tempWord}。`
+            ];
+            const prose = templates[slipSeed % templates.length];
+            const oracle = ORACLE_LINES[(slipSeed + lastIndexes[1] + lastIndexes[3] + ORACLE_LINES.length) % ORACLE_LINES.length];
+            document.getElementById('poem-prose').innerText = prose;
+            document.getElementById('poem-oracle').innerText = oracle;
+            document.getElementById('slip-no').innerText = `空間小籤 · No. ${String(roundCount || 1).padStart(2, '0')}`;
+        }
+
+        function regenerateSlip() {
+            slipSeed += 1;
+            buildProseAndOracle();
+        }
+
+        async function showPalette() {
             document.getElementById('tier-1').style.backgroundImage = `url(${capturedImages[1]})`;
             document.getElementById('tier-2').style.backgroundImage = `url(${capturedImages[2]})`;
             document.getElementById('tier-3').style.backgroundImage = `url(${capturedImages[3]})`;
             const now = new Date();
             document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
             document.getElementById('palette-tags').innerText = formatTags();
+            slipSeed = Math.floor(Math.random() * 10);
+            await buildProseAndOracle();
             switchStage('stage-4');
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            let line = '', curY = y;
+            for (const ch of text) {
+                const test = line + ch;
+                if (ctx.measureText(test).width > maxWidth && line) {
+                    ctx.fillText(line, x, curY);
+                    line = ch;
+                    curY += lineHeight;
+                } else {
+                    line = test;
+                }
+            }
+            if (line) ctx.fillText(line, x, curY);
+            return curY;
         }
 
         async function downloadCard() {
             const canvas = document.createElement('canvas');
-            canvas.width = 900; canvas.height = 1350;
+            canvas.width = 900; canvas.height = 1480;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#E8E7E4'; ctx.fillRect(0, 0, 900, 1350);
+            ctx.fillStyle = '#E8E7E4'; ctx.fillRect(0, 0, 900, 1480);
             const tiers = [
-                { src: capturedImages[1], y: 60, h: 550, fallback: '#555A5D' },
-                { src: capturedImages[2], y: 610, h: 330, fallback: '#C0B09A' },
-                { src: capturedImages[3], y: 940, h: 220, fallback: '#B25A38' }
+                { src: capturedImages[1], y: 60, h: 520, fallback: '#555A5D' },
+                { src: capturedImages[2], y: 580, h: 312, fallback: '#C0B09A' },
+                { src: capturedImages[3], y: 892, h: 208, fallback: '#B25A38' }
             ];
             for (const t of tiers) {
                 ctx.fillStyle = t.fallback; ctx.fillRect(90, t.y, 720, t.h);
@@ -422,11 +539,26 @@
                 }
             }
             ctx.fillStyle = '#8A8A84';
-            ctx.font = '24px "Courier New", monospace';
+            ctx.font = '22px "Courier New", monospace';
             ctx.textAlign = 'left';
-            ctx.fillText(document.getElementById('current-date').innerText, 90, 1215);
+            ctx.fillText(document.getElementById('current-date').innerText, 90, 1148);
             ctx.textAlign = 'right';
-            ctx.fillText(formatTags(), 810, 1215);
+            ctx.fillText(formatTags(), 810, 1148);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#242422';
+            ctx.font = '28px "Noto Serif TC", serif';
+            const prose = document.getElementById('poem-prose').innerText.trim();
+            const endY = wrapCanvasText(ctx, prose, 90, 1215, 720, 44);
+
+            const oracle = document.getElementById('poem-oracle').innerText.trim();
+            ctx.font = '24px "Noto Serif TC", serif';
+            const boxW = ctx.measureText(oracle).width + 36;
+            ctx.strokeStyle = '#3B3B38';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(90, endY + 34, boxW, 44);
+            ctx.fillText(oracle, 108, endY + 64);
+
             const a = document.createElement('a');
             a.download = `sensory-palette-${Date.now()}.png`;
             a.href = canvas.toDataURL('image/png');
@@ -440,6 +572,8 @@
                 id: 'sp_' + Date.now(),
                 date: document.getElementById('current-date').innerText,
                 tags: formatTags(),
+                prose: document.getElementById('poem-prose').innerText.trim(),
+                oracle: document.getElementById('poem-oracle').innerText.trim(),
                 images: { ...capturedImages }
             });
             try {
@@ -475,7 +609,7 @@
                         <div class="m-20" style="background-image:url('${item.images[3] || ''}')"></div>
                     </div>
                     <div class="archive-date">${item.date}</div>
-                    <div class="archive-tag">${item.tags}</div>
+                    <div class="archive-tag">${item.oracle || item.tags}</div>
                 </div>
             `).join('');
         }
@@ -489,6 +623,8 @@
             document.getElementById('modal-t3').style.backgroundImage = `url(${item.images[3] || ''})`;
             document.getElementById('modal-date').innerText = item.date;
             document.getElementById('modal-tags').innerText = item.tags;
+            document.getElementById('modal-prose').innerText = item.prose || '';
+            document.getElementById('modal-oracle').innerText = item.oracle || '';
             document.getElementById('modal-backdrop').classList.add('active');
         }
         function closeModal() {
