@@ -60,8 +60,14 @@
 
         /* 階段 2～4 */
         .sub-stage { padding: calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); justify-content: space-between; flex: 1; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; }
         .meta-header { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-light); text-align: right; font-family: var(--font-mono); }
-        .obs-list { display: flex; flex-direction: column; gap: 24px; margin: 24px 0; flex: 1; justify-content: center; }
+        .reroll-btn {
+            background: none; border: none; border-bottom: 1px solid #B8B8B2;
+            font-family: var(--font-serif); font-size: 0.72rem; color: var(--text-light);
+            letter-spacing: 0.08em; cursor: pointer; padding-bottom: 2px;
+        }
+        .obs-list { display: flex; flex-direction: column; gap: 24px; margin: 20px 0; flex: 1; justify-content: center; }
         .obs-item { display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
         .obs-ratio { font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-light); }
         .obs-prompt { font-size: 0.92rem; line-height: 1.65; }
@@ -81,7 +87,7 @@
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
         .t-20 { height: 20%; background-color: #B25A38; }
-        .palette-meta { width: 240px; margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--text-light); font-family: var(--font-mono); }
+        .palette-meta { width: 240px; margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
         .action-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; }
         .action-btn { background: none; border: none; border-bottom: 1px solid var(--text-dark); padding: 6px 2px; font-family: var(--font-serif); font-size: 0.82rem; cursor: pointer; }
     </style>
@@ -96,21 +102,24 @@
         </div>
 
         <div class="stage sub-stage" id="stage-2">
-            <div class="meta-header">01 / 03 GATHERING ROOM STILLS</div>
+            <div class="top-bar">
+                <button class="reroll-btn" onclick="drawNewClues()">換一組線索</button>
+                <div class="meta-header">01 / 03 GATHERING ROOM STILLS</div>
+            </div>
             <div class="obs-list">
                 <div class="obs-item" onclick="openCamera(1)">
                     <span class="obs-ratio">01 / 50%</span>
-                    <span class="obs-prompt">觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。</span>
+                    <span class="obs-prompt" id="prompt-1"></span>
                     <div class="obs-box" id="box-1">輕觸取色</div>
                 </div>
                 <div class="obs-item" onclick="openCamera(2)">
                     <span class="obs-ratio">02 / 30%</span>
-                    <span class="obs-prompt">觸摸周遭物品的溫度與材質，找一樣比手背更涼、或帶有細微編織紋理的表面。</span>
+                    <span class="obs-prompt" id="prompt-2"></span>
                     <div class="obs-box" id="box-2">輕觸取色</div>
                 </div>
                 <div class="obs-item" onclick="openCamera(3)">
                     <span class="obs-ratio">03 / 20%</span>
-                    <span class="obs-prompt">觀察光線落在物件邊緣的反光，找一個指甲蓋大小、能折射微弱光澤的小角落。</span>
+                    <span class="obs-prompt" id="prompt-3"></span>
                     <div class="obs-box" id="box-3">輕觸取色</div>
                 </div>
             </div>
@@ -139,7 +148,7 @@
                 </div>
                 <div class="palette-meta">
                     <div id="current-date">2026.12.21</div>
-                    <div>50% 陰影 · 30% 織物 · 20% 微光</div>
+                    <div id="palette-tags">50% 陰影 · 30% 織物 · 20% 微光</div>
                 </div>
             </div>
             <div class="action-row">
@@ -151,14 +160,72 @@
     </div>
 
     <script>
+        const CLUE_POOLS = {
+            1: [
+                { text: "觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。", tag: "陰影" },
+                { text: "環顧整個空間面積最大的顏色基調，靠近拍下讓你眼睛最放鬆的一片低彩度平面。", tag: "靜色" },
+                { text: "找一處光線斜照在牆面、窗簾或地板上的明暗交界，把那道柔和的漸層拍下來。", tag: "光影" },
+                { text: "低頭看看腳邊地板或地墊的紋理色澤，採集一塊能代表此刻房間底色的局部。", tag: "地景" },
+                { text: "找一件你每天都會經過、卻很少仔細看它顏色的大型物件表面（門板、書櫃或床單）。", tag: "日常" },
+                { text: "觀察室內最靠近自然光或燈源的區域，拍下一片被光線洗得偏淡、偏暖的表面。", tag: "微暖" },
+                { text: "找一個背光處安靜待著的角落，把那種沉靜、不刺眼的深色調收進畫面裡。", tag: "沉靜" },
+                { text: "在視線水平高度左右掃描一圈，停在第一個讓你覺得「安靜」的大面積色塊上。", tag: "留白" }
+            ],
+            2: [
+                { text: "觸摸周遭物品的溫度與材質，找一樣比手背更涼、或帶有細微編織紋理的表面。", tag: "織物" },
+                { text: "找一件經過時間使用、邊角略微磨損或留下摺痕的物品（舊書頁、皮革或帆布袋）。", tag: "痕跡" },
+                { text: "用指腹輕摸桌面或器皿，找一種帶有天然顆粒感、木紋或霧面粗糙觸感的材質。", tag: "肌理" },
+                { text: "找一樣軟綿、蓬鬆或能被折疊收納的布料，近距離拍下它自然的皺褶陰影。", tag: "皺褶" },
+                { text: "觀察書架或桌面堆疊的物件側面，拍下幾種不同材質交疊在一起的層次切面。", tag: "層次" },
+                { text: "找一個帶點手作感或自然不規則形狀的器物（陶杯、石頭、乾葉或手寫紙張）。", tag: "器物" },
+                { text: "留意房間裡帶點霧面半透明質感的東西（磨砂玻璃、薄紙、塑膠盒或窗紗）。", tag: "半透" },
+                { text: "找一件你今天剛拿起來用過的小物，近拍它平時不會被注意到的背面或側面。", tag: "手澤" }
+            ],
+            3: [
+                { text: "觀察光線落在物件邊緣的反光，找一個指甲蓋大小、能折射微弱光澤的小角落。", tag: "微光" },
+                { text: "在周遭一片柔和色調裡，找一抹面積很小、卻特別跳出來的亮色點綴（標籤、筆蓋或果皮）。", tag: "跳色" },
+                { text: "找一個金屬、玻璃或陶瓷邊緣的細小高光點，把那一點點清脆的亮度採集下來。", tag: "高光" },
+                { text: "低頭找一個微小卻有秩序的細節（縫線針腳、拉鍊齒、網格孔洞或印刷小字）。", tag: "細節" },
+                { text: "找一樣帶點溫暖琥珀色、焦糖色或赤陶色的小角落，替今天的色票加一點溫度。", tag: "暖點" },
+                { text: "觀察杯緣、水滴或桌面反光處，拍下光線被輕微折射或暈開的一小塊局部。", tag: "折射" },
+                { text: "找一個有植物氣息或自然色彩的小細節（葉脈、木結、乾燥花瓣或茶漬）。", tag: "自然" },
+                { text: "在房間裡找一處最容易被忽略的微小轉角或接縫，給它一個安靜的特寫鏡頭。", tag: "轉角" }
+            ]
+        };
+
         let currentTargetItem = 1, stream = null;
         const capturedImages = { 1: null, 2: null, 3: null };
+        const lastIndexes = { 1: -1, 2: -1, 3: -1 };
+        let activeClues = { 1: null, 2: null, 3: null };
+
+        function pickRandomClue(tier) {
+            const pool = CLUE_POOLS[tier];
+            let idx = Math.floor(Math.random() * pool.length);
+            if (pool.length > 1 && idx === lastIndexes[tier]) {
+                idx = (idx + 1) % pool.length;
+            }
+            lastIndexes[tier] = idx;
+            return pool[idx];
+        }
+
+        function drawNewClues() {
+            [1, 2, 3].forEach(tier => {
+                const clue = pickRandomClue(tier);
+                activeClues[tier] = clue;
+                document.getElementById(`prompt-${tier}`).innerText = clue.text;
+            });
+        }
+
         const switchStage = (fromId, toId) => {
             document.getElementById(fromId).classList.remove('active');
             document.getElementById(toId).classList.add('active');
         };
-        const goToStage2 = () => switchStage('stage-1', 'stage-2');
+        const goToStage2 = () => {
+            drawNewClues();
+            switchStage('stage-1', 'stage-2');
+        };
         const toggleDimMode = () => document.getElementById('dim-overlay').classList.toggle('active');
+
         async function openCamera(itemIndex) {
             currentTargetItem = itemIndex;
             document.getElementById('cam-header').innerText = `MACRO CAPTURE // ${itemIndex === 1 ? '50%' : itemIndex === 2 ? '30%' : '20%'}`;
@@ -200,6 +267,7 @@
             document.getElementById('tier-3').style.backgroundImage = `url(${capturedImages[3]})`;
             const now = new Date();
             document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+            document.getElementById('palette-tags').innerText = `50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`;
             switchStage('stage-2', 'stage-4');
         }
         async function downloadCard() {
@@ -220,13 +288,22 @@
                     ctx.drawImage(img, 90, t.y, 720, t.h);
                 }
             }
+            ctx.fillStyle = '#8A8A84';
+            ctx.font = '24px "Courier New", monospace';
+            ctx.fillText(document.getElementById('current-date').innerText, 90, 1215);
+            ctx.textAlign = 'right';
+            ctx.fillText(`50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`, 810, 1215);
+
             const a = document.createElement('a');
             a.download = `sensory-palette-${Date.now()}.png`;
             a.href = canvas.toDataURL('image/png');
             a.click();
         }
         function saveToLocal() {
-            localStorage.setItem('saved_specimen_' + Date.now(), JSON.stringify(capturedImages));
+            localStorage.setItem('saved_specimen_' + Date.now(), JSON.stringify({
+                images: capturedImages,
+                clues: activeClues
+            }));
             alert('已收進本地標本冊。');
         }
         function restart() {
