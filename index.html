@@ -97,9 +97,9 @@
         .shutter-btn { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--text-dark); background: transparent; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
         .shutter-btn-inner { width: 48px; height: 48px; border-radius: 50%; background: var(--text-dark); }
 
-        /* 階段 4：色票與散文籤詩 */
+        /* 階段 4：色票與占卜詩籤 */
         .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 10px 0; }
-        .palette-card { width: 224px; height: 276px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .palette-card { width: 224px; height: 266px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
         .palette-tier { width: 100%; background-size: cover; background-position: center; }
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
@@ -107,9 +107,9 @@
         .palette-meta { width: 224px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
 
         .poem-slip {
-            width: 268px;
+            width: 274px;
             margin-top: 14px;
-            padding: 12px 14px;
+            padding: 13px 15px;
             border-left: 1.5px solid rgba(59, 59, 56, 0.45);
             background: rgba(255, 255, 255, 0.36);
             display: flex;
@@ -123,13 +123,19 @@
             font-size: 0.64rem;
             color: var(--text-light);
             letter-spacing: 0.1em;
+            font-family: var(--font-mono);
         }
         .poem-prose {
-            font-size: 0.84rem;
-            line-height: 1.75;
+            font-size: 0.88rem;
+            line-height: 1.8;
             color: var(--text-dark);
             font-weight: 300;
             outline: none;
+        }
+        .poem-source {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            letter-spacing: 0.08em;
         }
         .poem-oracle {
             align-self: flex-start;
@@ -221,7 +227,7 @@
             <div class="meta-header" onclick="triggerFallback()">TOUCH TO SNAP (OR UPLOAD)</div>
         </div>
 
-        <!-- 階段 4：色票與散文籤詩結果 -->
+        <!-- 階段 4：色票與占卜詩籤結果 -->
         <div class="stage sub-stage" id="stage-4">
             <div class="top-bar">
                 <button class="text-link-btn" onclick="openArchive('stage-4')">標本冊 (<span id="stage4-count">0</span>)</button>
@@ -240,10 +246,11 @@
 
                 <div class="poem-slip">
                     <div class="poem-header">
-                        <span id="slip-no">空間小籤 · No. 01</span>
-                        <button class="text-link-btn" style="font-size:0.68rem;" onclick="regenerateSlip()">換一句</button>
+                        <span id="slip-code">LOT // 01</span>
+                        <span>DIVINATION SLIP</span>
                     </div>
                     <div class="poem-prose" id="poem-prose" contenteditable="true" title="輕觸可微調文字"></div>
+                    <div class="poem-source" id="poem-source"></div>
                     <div class="poem-oracle" id="poem-oracle" contenteditable="true"></div>
                 </div>
 
@@ -272,14 +279,15 @@
     <!-- 單筆標本檢視 -->
     <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()">
         <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="palette-card" style="width:100%;height:240px;box-shadow:none;">
+            <div class="palette-card" style="width:100%;height:230px;box-shadow:none;">
                 <div class="palette-tier t-50" id="modal-t1"></div>
                 <div class="palette-tier t-30" id="modal-t2"></div>
                 <div class="palette-tier t-20" id="modal-t3"></div>
             </div>
             <div class="archive-date" id="modal-date"></div>
             <div class="archive-tag" id="modal-tags" style="color:#8A8A84;"></div>
-            <div class="poem-prose" id="modal-prose" style="font-size:0.82rem;"></div>
+            <div class="poem-prose" id="modal-prose" style="font-size:0.84rem;"></div>
+            <div class="poem-source" id="modal-source"></div>
             <div class="poem-oracle" id="modal-oracle"></div>
             <div class="modal-actions">
                 <button class="action-btn" style="color:#8C3B2B;border-color:#8C3B2B;" onclick="deleteCurrentSpecimen()">刪除這筆</button>
@@ -289,7 +297,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sensory_archive_v2';
+        const STORAGE_KEY = 'sensory_archive_v3';
         const CLUE_POOLS = {
             1: [
                 { text: "觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。", tag: "陰影" },
@@ -323,22 +331,23 @@
             ]
         };
 
-        const ORACLE_LINES = [
-            "宜慢行 · 忌急躁",
-            "宜留白 · 忌填滿",
-            "宜觸物 · 忌遠觀",
-            "宜靜坐 · 忌多思",
-            "宜近看 · 忌趕路",
-            "宜順光 · 忌刺眼",
-            "宜微涼 · 忌喧嘩",
-            "宜無為 · 忌苛求"
+        const ORACLE_SLIPS = [
+            { prose: "「希望」是長著羽毛的東西，棲息在靈魂裡。", source: "— 艾蜜莉·狄金森（改寫）", oracle: "上籤 · 宜留白" },
+            { prose: "我為美而死，卻還沒來得及安頓好房間。", source: "— 艾蜜莉·狄金森（意象）", oracle: "中平 · 宜慢行" },
+            { prose: "有些沉默比聽見的更寬，像午後未關的窗。", source: "— 詩籤拾遺", oracle: "上籤 · 宜聽風" },
+            { prose: "告訴全部的實話，但要斜著說。", source: "— 艾蜜莉·狄金森", oracle: "吉籤 · 宜轉念" },
+            { prose: "世界並不需要被說服，它只是在發光或變暗。", source: "— 空間占卜", oracle: "平籤 · 宜旁觀" },
+            { prose: "把一件小事放到足夠近，就會變成整座島。", source: "— 採集註記", oracle: "上籤 · 宜近看" },
+            { prose: "沒有哪艘船能像一本書，帶我們離開遠方。", source: "— 艾蜜莉·狄金森", oracle: "吉籤 · 宜翻頁" },
+            { prose: "天黑之前，先替自己留一塊不打算解釋的角落。", source: "— 暮色籤", oracle: "中吉 · 宜收心" }
         ];
 
         let currentTargetItem = 1, stream = null, roundCount = 0, currentStage = 'stage-1', prevArchiveStage = 'stage-1';
         let capturedImages = { 1: null, 2: null, 3: null };
         let lastIndexes = { 1: -1, 2: -1, 3: -1 };
         let activeClues = { 1: null, 2: null, 3: null };
-        let savedThisRound = false, activeModalId = null, slipSeed = 0;
+        let activeSlip = null, lastSlipIndex = -1;
+        let savedThisRound = false, activeModalId = null;
 
         function getArchive() {
             try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
@@ -376,6 +385,17 @@
                 activeClues[tier] = clue;
                 document.getElementById(`prompt-${tier}`).innerText = clue.text;
             });
+        }
+
+        function drawDivinationSlip() {
+            let idx = Math.floor(Math.random() * ORACLE_SLIPS.length);
+            if (ORACLE_SLIPS.length > 1 && idx === lastSlipIndex) idx = (idx + 1) % ORACLE_SLIPS.length;
+            lastSlipIndex = idx;
+            activeSlip = { ...ORACLE_SLIPS[idx], code: `LOT // ${String(idx + 1).padStart(2, '0')}` };
+            document.getElementById('slip-code').innerText = activeSlip.code;
+            document.getElementById('poem-prose').innerText = activeSlip.prose;
+            document.getElementById('poem-source').innerText = activeSlip.source;
+            document.getElementById('poem-oracle').innerText = activeSlip.oracle;
         }
 
         function resetRoundSlots() {
@@ -446,61 +466,14 @@
             return `50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`;
         }
 
-        function analyzeTone(dataUrl) {
-            return new Promise(resolve => {
-                if (!dataUrl) return resolve({ mood: '靜默', warm: false });
-                const img = new Image();
-                img.onload = () => {
-                    const c = document.createElement('canvas');
-                    c.width = 24; c.height = 24;
-                    const ctx = c.getContext('2d');
-                    ctx.drawImage(img, 0, 0, 24, 24);
-                    const d = ctx.getImageData(0, 0, 24, 24).data;
-                    let r = 0, g = 0, b = 0, count = d.length / 4;
-                    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i+1]; b += d[i+2]; }
-                    r /= count; g /= count; b /= count;
-                    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-                    const mood = luma < 95 ? '沉靜' : luma > 180 ? '微亮' : '柔和';
-                    resolve({ mood, warm: r - b > 14 });
-                };
-                img.onerror = () => resolve({ mood: '柔和', warm: false });
-                img.src = dataUrl;
-            });
-        }
-
-        async function buildProseAndOracle() {
-            const t1 = activeClues[1].tag, t2 = activeClues[2].tag, t3 = activeClues[3].tag;
-            const tone1 = await analyzeTone(capturedImages[1]);
-            const tone3 = await analyzeTone(capturedImages[3]);
-            const tempWord = tone3.warm ? '一點微溫' : '一絲清涼';
-
-            const templates = [
-                `這片${tone1.mood}的${t1}接住了半個房間，指尖還留著${t2}的餘韻；角落那抹${t3}，替此刻存下${tempWord}。`,
-                `先是${t1}把視線慢慢放輕，再由${t2}托住日常的重量；最後停在${t3}上，像替午後留下${tempWord}。`,
-                `空間把一半的呼吸交給了${t1}，用${t2}記住手的溫度，只在極小的${t3}裡，藏進${tempWord}。`,
-                `不急著看清整間屋子，只收下這塊${tone1.mood}的${t1}、一段${t2}，以及恰好落在${t3}上的${tempWord}。`
-            ];
-            const prose = templates[slipSeed % templates.length];
-            const oracle = ORACLE_LINES[(slipSeed + lastIndexes[1] + lastIndexes[3] + ORACLE_LINES.length) % ORACLE_LINES.length];
-            document.getElementById('poem-prose').innerText = prose;
-            document.getElementById('poem-oracle').innerText = oracle;
-            document.getElementById('slip-no').innerText = `空間小籤 · No. ${String(roundCount || 1).padStart(2, '0')}`;
-        }
-
-        function regenerateSlip() {
-            slipSeed += 1;
-            buildProseAndOracle();
-        }
-
-        async function showPalette() {
+        function showPalette() {
             document.getElementById('tier-1').style.backgroundImage = `url(${capturedImages[1]})`;
             document.getElementById('tier-2').style.backgroundImage = `url(${capturedImages[2]})`;
             document.getElementById('tier-3').style.backgroundImage = `url(${capturedImages[3]})`;
             const now = new Date();
             document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
             document.getElementById('palette-tags').innerText = formatTags();
-            slipSeed = Math.floor(Math.random() * 10);
-            await buildProseAndOracle();
+            drawDivinationSlip();
             switchStage('stage-4');
         }
 
@@ -522,9 +495,9 @@
 
         async function downloadCard() {
             const canvas = document.createElement('canvas');
-            canvas.width = 900; canvas.height = 1480;
+            canvas.width = 900; canvas.height = 1520;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#E8E7E4'; ctx.fillRect(0, 0, 900, 1480);
+            ctx.fillStyle = '#E8E7E4'; ctx.fillRect(0, 0, 900, 1520);
             const tiers = [
                 { src: capturedImages[1], y: 60, h: 520, fallback: '#555A5D' },
                 { src: capturedImages[2], y: 580, h: 312, fallback: '#C0B09A' },
@@ -547,17 +520,23 @@
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#242422';
-            ctx.font = '28px "Noto Serif TC", serif';
+            ctx.font = '30px "Noto Serif TC", serif';
             const prose = document.getElementById('poem-prose').innerText.trim();
-            const endY = wrapCanvasText(ctx, prose, 90, 1215, 720, 44);
+            const endY = wrapCanvasText(ctx, prose, 90, 1218, 720, 46);
+
+            const source = document.getElementById('poem-source').innerText.trim();
+            ctx.fillStyle = '#8A8A84';
+            ctx.font = '22px "Noto Serif TC", serif';
+            ctx.fillText(source, 90, endY + 42);
 
             const oracle = document.getElementById('poem-oracle').innerText.trim();
+            ctx.fillStyle = '#242422';
             ctx.font = '24px "Noto Serif TC", serif';
             const boxW = ctx.measureText(oracle).width + 36;
             ctx.strokeStyle = '#3B3B38';
             ctx.lineWidth = 2;
-            ctx.strokeRect(90, endY + 34, boxW, 44);
-            ctx.fillText(oracle, 108, endY + 64);
+            ctx.strokeRect(90, endY + 68, boxW, 44);
+            ctx.fillText(oracle, 108, endY + 98);
 
             const a = document.createElement('a');
             a.download = `sensory-palette-${Date.now()}.png`;
@@ -572,7 +551,9 @@
                 id: 'sp_' + Date.now(),
                 date: document.getElementById('current-date').innerText,
                 tags: formatTags(),
+                code: activeSlip ? activeSlip.code : 'LOT // 01',
                 prose: document.getElementById('poem-prose').innerText.trim(),
+                source: document.getElementById('poem-source').innerText.trim(),
                 oracle: document.getElementById('poem-oracle').innerText.trim(),
                 images: { ...capturedImages }
             });
@@ -608,7 +589,7 @@
                         <div class="m-30" style="background-image:url('${item.images[2] || ''}')"></div>
                         <div class="m-20" style="background-image:url('${item.images[3] || ''}')"></div>
                     </div>
-                    <div class="archive-date">${item.date}</div>
+                    <div class="archive-date">${item.date} · ${item.code || ''}</div>
                     <div class="archive-tag">${item.oracle || item.tags}</div>
                 </div>
             `).join('');
@@ -621,9 +602,10 @@
             document.getElementById('modal-t1').style.backgroundImage = `url(${item.images[1] || ''})`;
             document.getElementById('modal-t2').style.backgroundImage = `url(${item.images[2] || ''})`;
             document.getElementById('modal-t3').style.backgroundImage = `url(${item.images[3] || ''})`;
-            document.getElementById('modal-date').innerText = item.date;
+            document.getElementById('modal-date').innerText = `${item.date} · ${item.code || ''}`;
             document.getElementById('modal-tags').innerText = item.tags;
             document.getElementById('modal-prose').innerText = item.prose || '';
+            document.getElementById('modal-source').innerText = item.source || '';
             document.getElementById('modal-oracle').innerText = item.oracle || '';
             document.getElementById('modal-backdrop').classList.add('active');
         }
