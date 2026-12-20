@@ -2,663 +2,239 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>感官減負 · 空間採集簿</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #F8F6F1;
-            --text-title: #8A8A84;
-            --text-dark: #222220;
-            --text-light: #9E9E98;
-            --btn-border: #444440;
+            --bg-color: #E8E7E4;
+            --text-dark: #242422;
+            --text-light: #8A8A84;
+            --btn-border: #3B3B38;
+            --dim-bg: #1E1E1C;
             --font-serif: "Noto Serif TC", "Songti TC", serif;
             --font-mono: "Courier New", Courier, monospace;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body, html {
-            width: 100%;
-            height: 100%;
-            background-color: var(--bg-color);
-            color: var(--text-dark);
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            width: 100%; min-height: 100dvh;
+            background: var(--bg-color); color: var(--text-dark);
             font-family: var(--font-serif);
-            overflow-x: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
         }
-
-        /* 滿版 2D 海報式容器 */
         .app-container {
-            width: 100%;
-            max-width: 480px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 40px 24px;
-            background-color: var(--bg-color);
-            position: relative;
-            transition: background-color 1.2s ease, opacity 0.8s ease;
+            width: 100%; max-width: 460px; min-height: 100dvh;
+            position: relative; overflow: hidden; background: var(--bg-color);
         }
+        .stage { display: none; width: 100%; min-height: 100dvh; position: relative; }
+        .stage.active { display: flex; flex-direction: column; }
 
-        /* 階段切換 */
-        .stage {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            width: 100%;
-            opacity: 0;
-            transition: opacity 0.6s ease;
+        /* 階段 1：灰白底海報＋印章感按鈕 */
+        .poster-wrap {
+            position: relative; width: 100%; min-height: 100dvh;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-color);
         }
-
-        .stage.active {
-            display: flex;
-            opacity: 1;
+        .poster-wrap img {
+            width: 100%; height: 100dvh; object-fit: contain; display: block;
         }
-
-        /* 頂部小標 */
-        .meta-header {
-            font-size: 0.65rem;
-            letter-spacing: 0.12em;
-            color: var(--text-light);
-            text-align: right;
-            line-height: 1.4;
-            font-family: var(--font-mono), sans-serif;
-        }
-
-        /* 標題與按鈕群組 */
-        .title-cluster {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 24px 0;
-            gap: 16px;
-            z-index: 5;
-        }
-
-        .main-title {
-            font-size: 1.15rem;
-            letter-spacing: 0.45em;
-            color: var(--text-title);
-            font-weight: 300;
-            text-align: center;
-            margin-right: -0.45em; /* 抵消最後一個字距 */
-        }
-
-        .btn-stamp {
-            display: inline-block;
-            padding: 14px 28px;
-            border: 1px solid var(--btn-border);
-            background: transparent;
+        .cta-stamp {
+            position: absolute;
+            left: 50%; top: 53.2%;
+            transform: translate(-50%, -50%) rotate(-1.5deg);
+            padding: 8px 16px;
+            border: 1.5px solid var(--btn-border);
+            background: rgba(232, 231, 228, 0.86);
             color: var(--text-dark);
             font-family: var(--font-serif);
-            font-size: 1rem;
+            font-size: clamp(0.88rem, 3.6vw, 1.04rem);
             font-weight: 500;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.14em;
+            white-space: nowrap;
             cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            text-align: center;
-            transform: rotate(-1deg);
-            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(36, 36, 34, 0.14);
         }
+        .cta-stamp:active { transform: translate(-50%, -50%) scale(0.97) rotate(-1.5deg); }
 
-        .btn-stamp:active {
-            background-color: rgba(0, 0, 0, 0.04);
-            transform: scale(0.98) rotate(-1deg);
-        }
-
-        /* 階段 1：隨性散落物件 */
-        .scattered-canvas {
-            flex-grow: 1;
-            position: relative;
-            width: 100%;
-            height: 45vh;
-            margin: 20px 0;
-        }
-
-        .scatter-item {
-            position: absolute;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03));
-        }
-
-        /* SVG 圖形模擬採集物件 */
-        .item-1 { top: 2%; left: 0%; width: 110px; height: 130px; transform: rotate(-8deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 130"><path d="M20,35 C20,15,35,10,48,10 C62,10,65,22,65,35 L68,35 C70,25,75,12,83,12 C92,12,95,25,95,35 L102,35 L104,115 C104,122,95,125,55,125 C15,125,6,122,6,115 L10,35 Z" fill="%23E5E1D8" stroke="%23999" stroke-width="0.5"/><path d="M20,35 L20,10 C20,10,25,5,45,5 C60,5,65,10,65,35" fill="none" stroke="%23E2CF34" stroke-width="6" stroke-linecap="round"/><path d="M90,45 L100,45 L98,65 L88,65 Z" fill="%23E2CF34"/></svg>'); }
-        .item-2 { top: 3%; right: 12%; width: 90px; height: 90px; transform: rotate(12deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="%23EAE4D9" stroke="%23C2BCB0" stroke-width="0.5"/><circle cx="45" cy="45" r="35" fill="none" stroke="%23C2BCB0" stroke-width="0.3" stroke-dasharray="2,2"/><circle cx="28" cy="35" r="1.5" fill="%239E503B"/><circle cx="58" cy="42" r="1.2" fill="%239E503B"/><circle cx="40" cy="58" r="1.5" fill="%239E503B"/><circle cx="50" cy="28" r="1" fill="%239E503B"/></svg>'); }
-        .item-3 { top: 22%; right: -2%; width: 100px; height: 60px; transform: rotate(-15deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><rect x="5" y="10" width="85" height="42" rx="6" fill="%23C89B62" stroke="%23A0723A" stroke-width="0.5"/><rect x="8" y="13" width="79" height="36" rx="4" fill="%23B88A52"/><circle cx="70" cy="30" r="10" fill="%23DDD5C8"/><path d="M72,25 L78,20" stroke="%239E8F7A" stroke-width="2" fill="none"/></svg>'); }
-        .item-4 { top: 28%; left: 35%; width: 65px; height: 65px; transform: rotate(25deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65 65"><rect x="10" y="12" width="40" height="35" rx="12" fill="%23DDD7CD" stroke="%23B0A89C" stroke-width="0.5"/><line x1="10" y1="22" x2="50" y2="22" stroke="%23B0A89C" stroke-width="0.5"/><circle cx="44" cy="44" r="5" fill="none" stroke="%23888" stroke-width="1"/></svg>'); }
-        .item-5 { bottom: 12%; left: 0%; width: 85px; height: 75px; transform: rotate(-5deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 75"><path d="M10,40 Q25,25 40,40 T70,40" fill="%23BFA892" opacity="0.6"/><path d="M22,50 Q32,32 48,45" fill="%23926852"/><circle cx="55" cy="55" r="8" fill="%23E2CF34"/><path d="M12,42 Q20,30 32,55" fill="%23C2A28A"/></svg>'); }
-        .item-6 { bottom: 14%; right: 2%; width: 110px; height: 65px; transform: rotate(8deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 65"><path d="M5,15 C5,15,30,5,100,10 C103,25,98,45,95,55 C45,55,10,50,5,45 Z" fill="%23DDD7CF" stroke="%23B8B0A5" stroke-width="0.5"/><path d="M5,22 Q50,16 100,18" stroke="%23C4BCAF" fill="none" stroke-width="0.5"/><path d="M5,35 Q48,32 98,33" stroke="%23C4BCAF" fill="none" stroke-width="0.5"/></svg>'); }
-        .item-7 { bottom: 0%; left: 38%; width: 60px; height: 50px; transform: rotate(-6deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50"><path d="M6,10 C6,10,12,3,30,3 C48,3,54,10,54,10 C54,10,54,32,45,45 C35,48,25,48,15,45 C6,32,6,10,6,10 Z" fill="%23E2DDD5" stroke="%23B0A89C" stroke-width="0.5"/><ellipse cx="30" cy="10" rx="24" ry="4" fill="%23D0C8BD"/></svg>'); }
-        .item-8 { top: 18%; left: 36%; width: 52px; height: 55px; transform: rotate(10deg); background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 55"><rect x="10" y="8" width="28" height="42" rx="4" fill="%23D09040" opacity="0.85" stroke="%23A56218" stroke-width="0.5"/><path d="M38,18 C45,18 47,25 47,30 C47,35 44,38 38,38" fill="none" stroke="%23A56218" stroke-width="3"/></svg>'); }
-
-        /* 編號小標籤 */
-        .num-tag {
-            position: absolute;
-            font-size: 0.65rem;
-            color: var(--text-light);
-            font-family: var(--font-mono);
-        }
-        .n1 { top: 0; left: 15px; }
-        .n2 { top: 0; right: 40px; }
-        .n3 { top: 15%; right: 10px; }
-        .n4 { top: 32%; left: 32%; }
-        .n5 { bottom: 25%; left: 5px; }
-        .n6 { bottom: 22%; right: 15px; }
-        .n7 { bottom: 10%; left: 32%; }
-        .n8 { top: 16%; left: 42%; }
-
-        /* 色散點點 */
-        .color-dot {
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            opacity: 0.85;
-        }
-        .dot-y { background-color: #FBE134; top: 12%; left: 33%; }
-        .dot-t { background-color: #B8583A; bottom: 8%; left: 56%; }
-        .dot-g { background-color: #7A8C73; bottom: 35%; left: 10%; }
-        .dot-b { background-color: #464E54; top: 25%; right: 10%; }
-
-        /* 階段 2：慢速觀察任務 */
-        .obs-list {
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
-            margin: 40px 0;
-            flex-grow: 1;
-            justify-content: center;
-        }
-
-        .obs-item {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .obs-ratio {
-            font-size: 0.72rem;
-            font-family: var(--font-mono);
-            color: var(--text-light);
-            letter-spacing: 0.12em;
-        }
-
-        .obs-prompt {
-            font-size: 0.92rem;
-            color: var(--text-dark);
-            line-height: 1.7;
-            letter-spacing: 0.1em;
-            font-weight: 300;
-        }
-
-        .obs-box {
-            width: 100%;
-            height: 60px;
-            border: 1px dashed #D2D2CC;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            color: var(--text-light);
-            letter-spacing: 0.1em;
-            margin-top: 8px;
-            transition: all 0.3s;
-        }
-
-        .obs-box.captured {
-            border-style: solid;
-            background-size: cover;
-            background-position: center;
-            color: #fff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-        }
-
-        /* 階段 2B：暗屏待機 */
-        .dim-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: var(--dim-bg);
-            z-index: 100;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 1.2s ease;
-        }
-
-        .dim-overlay.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .dim-text {
-            font-size: 0.95rem;
-            letter-spacing: 0.15em;
-            color: #70706C;
-            text-align: center;
-            font-weight: 300;
-        }
-
-        /* 階段 3：相機取景 */
-        .camera-viewfinder {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .viewfinder-frame {
-            width: 280px;
-            height: 380px;
-            border: 1px solid #D2D2CC;
-            position: relative;
-            overflow: hidden;
-            background-color: #EAEAE6;
-        }
-
-        .viewfinder-crosshair {
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 24px; height: 24px;
-            transform: translate(-50%, -50%);
-            border: 1px solid rgba(255,255,255,0.6);
-            border-radius: 50%;
-        }
-
-        .viewfinder-crosshair::before, .viewfinder-crosshair::after {
-            content: '';
-            position: absolute;
-            background: rgba(255,255,255,0.6);
-        }
-        .viewfinder-crosshair::before { top: 50%; left: -6px; width: 36px; height: 1px; }
-        .viewfinder-crosshair::after { left: 50%; top: -6px; height: 36px; width: 1px; }
-
-        .video-element {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .shutter-btn {
-            width: 60px; height: 60px;
-            border-radius: 50%;
-            border: 1px solid var(--text-dark);
-            background: transparent;
-            margin-top: 32px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .shutter-btn-inner {
-            width: 48px; height: 48px;
-            border-radius: 50%;
-            background-color: var(--text-dark);
-        }
-
-        /* 階段 4：色票展示 */
-        .result-container {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 20px 0;
-        }
-
-        .palette-card {
-            width: 250px;
-            height: 380px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            background-color: #fff;
-        }
-
-        .palette-tier {
-            width: 100%;
-            background-size: cover;
-            background-position: center;
-            transition: height 0.5s;
-        }
-
+        /* 階段 2～4 */
+        .sub-stage { padding: calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); justify-content: space-between; flex: 1; }
+        .meta-header { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-light); text-align: right; font-family: var(--font-mono); }
+        .obs-list { display: flex; flex-direction: column; gap: 24px; margin: 24px 0; flex: 1; justify-content: center; }
+        .obs-item { display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+        .obs-ratio { font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-light); }
+        .obs-prompt { font-size: 0.92rem; line-height: 1.65; }
+        .obs-box { height: 56px; border: 1px dashed #B8B8B2; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--text-light); background-size: cover; background-position: center; }
+        .obs-box.captured { border-style: solid; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+        .btn-outline { padding: 12px 22px; border: 1px solid var(--text-dark); background: transparent; color: var(--text-dark); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; align-self: center; }
+        .dim-overlay { position: fixed; inset: 0; background: var(--dim-bg); color: #9A9A94; display: none; align-items: center; justify-content: center; z-index: 100; letter-spacing: 0.14em; }
+        .dim-overlay.active { display: flex; }
+        .camera-viewfinder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .viewfinder-frame { width: min(76vw, 310px); aspect-ratio: 1 / 1; border: 1px solid #B8B8B2; overflow: hidden; background: #E2E2DE; }
+        .video-element { width: 100%; height: 100%; object-fit: cover; }
+        .shutter-btn { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--text-dark); background: transparent; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
+        .shutter-btn-inner { width: 48px; height: 48px; border-radius: 50%; background: var(--text-dark); }
+        .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .palette-card { width: 240px; height: 350px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .palette-tier { width: 100%; background-size: cover; background-position: center; }
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
         .t-20 { height: 20%; background-color: #B25A38; }
-
-        .palette-meta {
-            width: 250px;
-            margin-top: 14px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.65rem;
-            color: var(--text-light);
-            font-family: var(--font-mono);
-        }
-
-        .palette-details {
-            text-align: right;
-            line-height: 1.5;
-            font-family: var(--font-serif);
-        }
-
-        .action-row {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            margin-top: 36px;
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-        }
-
-        .action-btn {
-            background: none;
-            border: none;
-            font-family: var(--font-serif);
-            color: var(--text-dark);
-            cursor: pointer;
-            padding: 8px;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.3s;
-        }
-
-        .action-btn:hover {
-            border-bottom-color: var(--text-dark);
-        }
-
-        /* 底部標註 */
-        .footer-note {
-            font-size: 0.62rem;
-            letter-spacing: 0.12em;
-            color: var(--text-light);
-            text-align: right;
-            font-family: var(--font-mono);
-            margin-top: 24px;
-        }
+        .palette-meta { width: 240px; margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--text-light); font-family: var(--font-mono); }
+        .action-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; }
+        .action-btn { background: none; border: none; border-bottom: 1px solid var(--text-dark); padding: 6px 2px; font-family: var(--font-serif); font-size: 0.82rem; cursor: pointer; }
     </style>
 </head>
 <body>
-
-    <div class="app-container" id="app">
-        <!-- 階段 1：空白玄關 -->
+    <div class="app-container">
         <div class="stage active" id="stage-1">
-            <div class="meta-header">
-                SENSORY DECOMPRESSION // INDOOR SPECIMEN LOG<br>
-                A COLLECTION OF STILLS BORN FROM A SLOW GAZE
-            </div>
-
-            <div class="scattered-canvas">
-                <div class="num-tag n1">1</div>
-                <div class="scatter-item item-1"></div>
-                <div class="color-dot dot-y"></div>
-
-                <div class="num-tag n2">2</div>
-                <div class="scatter-item item-2"></div>
-
-                <div class="num-tag n8">8</div>
-                <div class="scatter-item item-8"></div>
-                <div class="color-dot dot-b"></div>
-
-                <div class="num-tag n3">3</div>
-                <div class="scatter-item item-3"></div>
-
-                <div class="num-tag n4">4</div>
-                <div class="scatter-item item-4"></div>
-
-                <div class="color-dot dot-g"></div>
-
-                <div class="num-tag n5">5</div>
-                <div class="scatter-item item-5"></div>
-
-                <div class="num-tag n6">6</div>
-                <div class="scatter-item item-6"></div>
-
-                <div class="num-tag n7">7</div>
-                <div class="scatter-item item-7"></div>
-                <div class="color-dot dot-t"></div>
-            </div>
-
-            <div class="title-cluster">
-                <div class="main-title">感   官   減   負     ·     空   間   採   集   簿</div>
-                <button class="btn-stamp" onclick="goToStage2()">領取今日觀察線索</button>
-            </div>
-
-            <div class="footer-note">
-                ROOM GATHERING PROJECT · No. 01
+            <div class="poster-wrap">
+                <img src="poster-bg.jpg" alt="感官減負 · 空間採集簿">
+                <button class="cta-stamp" onclick="goToStage2()">領取今日觀察線索</button>
             </div>
         </div>
 
-        <!-- 階段 2：觀察任務 -->
-        <div class="stage" id="stage-2">
-            <div class="meta-header">
-                01 / 03 GATHERING ROOM STILLS
-            </div>
-
+        <div class="stage sub-stage" id="stage-2">
+            <div class="meta-header">01 / 03 GATHERING ROOM STILLS</div>
             <div class="obs-list">
                 <div class="obs-item" onclick="openCamera(1)">
                     <span class="obs-ratio">01 / 50%</span>
                     <span class="obs-prompt">觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。</span>
                     <div class="obs-box" id="box-1">輕觸取色</div>
                 </div>
-
                 <div class="obs-item" onclick="openCamera(2)">
                     <span class="obs-ratio">02 / 30%</span>
                     <span class="obs-prompt">觸摸周遭物品的溫度與材質，找一樣比手背更涼、或帶有細微編織紋理的表面。</span>
                     <div class="obs-box" id="box-2">輕觸取色</div>
                 </div>
-
                 <div class="obs-item" onclick="openCamera(3)">
                     <span class="obs-ratio">03 / 20%</span>
                     <span class="obs-prompt">觀察光線落在物件邊緣的反光，找一個指甲蓋大小、能折射微弱光澤的小角落。</span>
                     <div class="obs-box" id="box-3">輕觸取色</div>
                 </div>
             </div>
-
-            <button class="btn-stamp" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
-
-            <div class="footer-note" id="obs-footer">
-                3 ITEMS NEEDED · NO TIMER
-            </div>
+            <button class="btn-outline" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
         </div>
 
-        <!-- 階段 2B：暗屏待機 -->
-        <div class="dim-overlay" id="dim-overlay" onclick="toggleDimMode()">
-            <div class="dim-text">慢慢看，找到後再輕觸螢幕取色。</div>
-        </div>
+        <div class="dim-overlay" id="dim-overlay" onclick="toggleDimMode()">慢慢看，找到後再輕觸螢幕取色。</div>
 
-        <!-- 階段 3：相機取景 -->
-        <div class="stage" id="stage-3">
-            <div class="meta-header" id="cam-header">
-                MACRO CAPTURE // 50%
-            </div>
-
+        <div class="stage sub-stage" id="stage-3">
+            <div class="meta-header" id="cam-header">MACRO CAPTURE // 50%</div>
             <div class="camera-viewfinder">
-                <div class="viewfinder-frame">
-                    <video id="video" autoplay playsinline class="video-element"></video>
-                    <div class="viewfinder-crosshair"></div>
-                </div>
-                <!-- 隱藏的 input 供不支援相機的裝置上傳測試 -->
-                <input type="file" id="file-fallback" accept="image/*" style="display: none;" onchange="handleFallbackImage(event)">
-                <button class="shutter-btn" onclick="capturePhoto()">
-                    <div class="shutter-btn-inner"></div>
-                </button>
+                <div class="viewfinder-frame"><video id="video" autoplay playsinline class="video-element"></video></div>
+                <input type="file" id="file-fallback" accept="image/*" style="display:none;" onchange="handleFallbackImage(event)">
+                <button class="shutter-btn" onclick="capturePhoto()"><div class="shutter-btn-inner"></div></button>
             </div>
-
-            <div class="footer-note" onclick="triggerFallback()">
-                CLOSE-UP ONLY · TOUCH TO SNAP (OR UPLOAD)
-            </div>
+            <div class="meta-header" onclick="triggerFallback()">TOUCH TO SNAP (OR UPLOAD)</div>
         </div>
 
-        <!-- 階段 4：色票結果 -->
-        <div class="stage" id="stage-4">
-            <div class="meta-header">
-                ROOM GATHERING COMPLETE
-            </div>
-
+        <div class="stage sub-stage" id="stage-4">
+            <div class="meta-header">ROOM GATHERING COMPLETE</div>
             <div class="result-container">
-                <div class="palette-card" id="palette-card">
+                <div class="palette-card">
                     <div class="palette-tier t-50" id="tier-1"></div>
                     <div class="palette-tier t-30" id="tier-2"></div>
                     <div class="palette-tier t-20" id="tier-3"></div>
                 </div>
                 <div class="palette-meta">
-                    <div>SENSORY PALETTE<br><span id="current-date">2026.12.21</span></div>
-                    <div class="palette-details">
-                        50% 牆壁陰影<br>
-                        30% 織物紋理<br>
-                        20% 陶器微光
-                    </div>
+                    <div id="current-date">2026.12.21</div>
+                    <div>50% 陰影 · 30% 織物 · 20% 微光</div>
                 </div>
             </div>
-
             <div class="action-row">
                 <button class="action-btn" onclick="downloadCard()">下載色票圖卡</button>
                 <button class="action-btn" onclick="saveToLocal()">收進本地標本冊</button>
                 <button class="action-btn" onclick="restart()">重新觀察</button>
             </div>
-
-            <div class="footer-note">
-                ROOM GATHERING PROJECT · No. 01
-            </div>
         </div>
     </div>
 
     <script>
-        let currentTargetItem = 1;
+        let currentTargetItem = 1, stream = null;
         const capturedImages = { 1: null, 2: null, 3: null };
-        let stream = null;
-
-        function goToStage2() {
-            switchStage('stage-1', 'stage-2');
-        }
-
-        function toggleDimMode() {
-            const overlay = document.getElementById('dim-overlay');
-            if (overlay.classList.contains('active')) {
-                overlay.classList.remove('active');
-                setTimeout(() => overlay.style.display = 'none', 1200);
-            } else {
-                overlay.style.display = 'flex';
-                setTimeout(() => overlay.classList.add('active'), 10);
-            }
-        }
-
+        const switchStage = (fromId, toId) => {
+            document.getElementById(fromId).classList.remove('active');
+            document.getElementById(toId).classList.add('active');
+        };
+        const goToStage2 = () => switchStage('stage-1', 'stage-2');
+        const toggleDimMode = () => document.getElementById('dim-overlay').classList.toggle('active');
         async function openCamera(itemIndex) {
             currentTargetItem = itemIndex;
             document.getElementById('cam-header').innerText = `MACRO CAPTURE // ${itemIndex === 1 ? '50%' : itemIndex === 2 ? '30%' : '20%'}`;
             switchStage('stage-2', 'stage-3');
-
             try {
-                stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 640 } },
-                    audio: false
-                });
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
                 document.getElementById('video').srcObject = stream;
-            } catch (err) {
-                console.log("相機無法啟用，切換至檔案上傳模式", err);
-                triggerFallback();
-            }
+            } catch { triggerFallback(); }
         }
-
-        function triggerFallback() {
-            document.getElementById('file-fallback').click();
+        const triggerFallback = () => document.getElementById('file-fallback').click();
+        function handleFallbackImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => saveCapturedData(ev.target.result);
+            reader.readAsDataURL(file);
         }
-
-        function handleFallbackImage(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    saveCapturedData(e.target.result);
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
         function capturePhoto() {
             const video = document.getElementById('video');
             const canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth || 400;
-            canvas.height = video.videoHeight || 400;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg');
-
-            if (stream) {
-                stream.getTracks().forEach(track => track.stop());
-            }
-            saveCapturedData(dataUrl);
+            const size = Math.min(video.videoWidth || 600, video.videoHeight || 600);
+            canvas.width = size; canvas.height = size;
+            canvas.getContext('2d').drawImage(video, 0, 0, size, size);
+            if (stream) stream.getTracks().forEach(t => t.stop());
+            saveCapturedData(canvas.toDataURL('image/jpeg', 0.9));
         }
-
         function saveCapturedData(dataUrl) {
             capturedImages[currentTargetItem] = dataUrl;
             const box = document.getElementById(`box-${currentTargetItem}`);
             box.style.backgroundImage = `url(${dataUrl})`;
             box.classList.add('captured');
             box.innerText = '已採集';
-
             switchStage('stage-3', 'stage-2');
-
-            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) {
-                document.getElementById('obs-footer').innerText = '採集完成，準備生成色票';
-                setTimeout(showPalette, 1000);
-            }
+            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) setTimeout(showPalette, 700);
         }
-
         function showPalette() {
             document.getElementById('tier-1').style.backgroundImage = `url(${capturedImages[1]})`;
             document.getElementById('tier-2').style.backgroundImage = `url(${capturedImages[2]})`;
             document.getElementById('tier-3').style.backgroundImage = `url(${capturedImages[3]})`;
-
             const now = new Date();
             document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-
             switchStage('stage-2', 'stage-4');
         }
-
-        function switchStage(fromId, toId) {
-            document.getElementById(fromId).classList.remove('active');
-            document.getElementById(toId).classList.add('active');
+        async function downloadCard() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 900; canvas.height = 1350;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#E8E7E4'; ctx.fillRect(0, 0, 900, 1350);
+            const tiers = [
+                { src: capturedImages[1], y: 60, h: 550, fallback: '#555A5D' },
+                { src: capturedImages[2], y: 610, h: 330, fallback: '#C0B09A' },
+                { src: capturedImages[3], y: 940, h: 220, fallback: '#B25A38' }
+            ];
+            for (const t of tiers) {
+                ctx.fillStyle = t.fallback; ctx.fillRect(90, t.y, 720, t.h);
+                if (t.src) {
+                    const img = new Image(); img.src = t.src;
+                    await new Promise(r => { img.onload = r; img.onerror = r; });
+                    ctx.drawImage(img, 90, t.y, 720, t.h);
+                }
+            }
+            const a = document.createElement('a');
+            a.download = `sensory-palette-${Date.now()}.png`;
+            a.href = canvas.toDataURL('image/png');
+            a.click();
         }
-
-        function downloadCard() {
-            alert('圖卡下載功能：將生成畫布下載至您的相簿。');
-        }
-
         function saveToLocal() {
             localStorage.setItem('saved_specimen_' + Date.now(), JSON.stringify(capturedImages));
-            alert('已成功收進本地標本冊。');
+            alert('已收進本地標本冊。');
         }
-
         function restart() {
-            capturedImages[1] = null; capturedImages[2] = null; capturedImages[3] = null;
+            capturedImages[1] = capturedImages[2] = capturedImages[3] = null;
             [1, 2, 3].forEach(i => {
                 const box = document.getElementById(`box-${i}`);
-                box.style.backgroundImage = '';
-                box.classList.remove('captured');
-                box.innerText = '輕觸取色';
+                box.style.backgroundImage = ''; box.classList.remove('captured'); box.innerText = '輕觸取色';
             });
-            document.getElementById('obs-footer').innerText = '3 ITEMS NEEDED · NO TIMER';
             switchStage('stage-4', 'stage-1');
         }
     </script>
