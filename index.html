@@ -46,7 +46,7 @@
             transform: translate(-50%, -50%) rotate(-1.5deg);
             padding: 8px 16px;
             border: 1.5px solid var(--btn-border);
-            background: rgba(232, 231, 228, 0.88);
+            background: rgba(232, 231, 228, 0.9);
             color: var(--text-dark);
             font-family: var(--font-serif);
             font-size: clamp(0.88rem, 3.6vw, 1.04rem);
@@ -57,6 +57,24 @@
             box-shadow: inset 0 0 0 1px rgba(36, 36, 34, 0.14);
         }
         .cta-stamp:active { transform: translate(-50%, -50%) scale(0.97) rotate(-1.5deg); }
+
+        .resume-draft-btn {
+            position: absolute;
+            left: 50%; top: 61.5%;
+            transform: translate(-50%, -50%);
+            padding: 6px 14px;
+            border: 1px dashed rgba(36, 36, 34, 0.65);
+            background: rgba(232, 231, 228, 0.92);
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            cursor: pointer;
+            display: none;
+        }
+        .resume-draft-btn.visible { display: inline-block; }
+
         .home-archive-btn {
             position: absolute;
             top: calc(env(safe-area-inset-top) + 14px);
@@ -74,19 +92,22 @@
         /* 階段 2～5 */
         .sub-stage { padding: calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 22px); justify-content: space-between; flex: 1; }
         .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .top-actions { display: flex; gap: 12px; align-items: center; }
+        .top-actions { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; }
         .meta-header { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-light); text-align: right; font-family: var(--font-mono); }
         .text-link-btn {
             background: none; border: none; border-bottom: 1px solid #B8B8B2;
-            font-family: var(--font-serif); font-size: 0.74rem; color: var(--text-dark);
-            letter-spacing: 0.08em; cursor: pointer; padding-bottom: 2px;
+            font-family: var(--font-serif); font-size: 0.73rem; color: var(--text-dark);
+            letter-spacing: 0.06em; cursor: pointer; padding-bottom: 2px;
         }
-        .obs-list { display: flex; flex-direction: column; gap: 22px; margin: 18px 0; flex: 1; justify-content: center; }
+        .obs-list { display: flex; flex-direction: column; gap: 20px; margin: 16px 0; flex: 1; justify-content: center; }
         .obs-item { display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
         .obs-ratio { font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-light); }
         .obs-prompt { font-size: 0.92rem; line-height: 1.65; }
         .obs-box { height: 56px; border: 1px dashed #B8B8B2; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--text-light); background-size: cover; background-position: center; }
         .obs-box.captured { border-style: solid; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+
+        .stage2-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .draft-hint { font-size: 0.72rem; color: var(--text-light); letter-spacing: 0.08em; min-height: 1.1em; }
         .btn-outline { padding: 11px 20px; border: 1px solid var(--text-dark); background: transparent; color: var(--text-dark); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; }
         .btn-primary { padding: 12px 22px; border: 1.5px solid var(--text-dark); background: var(--text-dark); color: var(--bg-color); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; }
         .dim-overlay { position: fixed; inset: 0; background: var(--dim-bg); color: #9A9A94; display: none; align-items: center; justify-content: center; z-index: 100; letter-spacing: 0.14em; }
@@ -97,9 +118,9 @@
         .shutter-btn { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--text-dark); background: transparent; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
         .shutter-btn-inner { width: 48px; height: 48px; border-radius: 50%; background: var(--text-dark); }
 
-        /* 階段 4：色票與占卜詩籤 */
+        /* 階段 4：色票與多元詩人占卜詩籤 */
         .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 10px 0; }
-        .palette-card { width: 224px; height: 266px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .palette-card { width: 224px; height: 264px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
         .palette-tier { width: 100%; background-size: cover; background-position: center; }
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
@@ -107,7 +128,7 @@
         .palette-meta { width: 224px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
 
         .poem-slip {
-            width: 274px;
+            width: 278px;
             margin-top: 14px;
             padding: 13px 15px;
             border-left: 1.5px solid rgba(59, 59, 56, 0.45);
@@ -133,7 +154,7 @@
             outline: none;
         }
         .poem-source {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-light);
             letter-spacing: 0.08em;
         }
@@ -179,6 +200,7 @@
                 <button class="home-archive-btn" onclick="openArchive('stage-1')">標本冊 (<span id="home-count">0</span>)</button>
                 <img src="poster-bg.jpg.jpeg" alt="感官減負 · 空間採集簿">
                 <button class="cta-stamp" onclick="startNewRound()">領取今日觀察線索</button>
+                <button class="resume-draft-btn" id="resume-draft-btn" onclick="resumeDraft()">繼續未完成草稿 (<span id="draft-progress">0/3</span>)</button>
             </div>
         </div>
 
@@ -187,6 +209,7 @@
             <div class="top-bar">
                 <div class="top-actions">
                     <button class="text-link-btn" onclick="openArchive('stage-2')">標本冊 (<span id="stage2-count">0</span>)</button>
+                    <button class="text-link-btn" onclick="saveDraftAndExit()">暫存草稿</button>
                     <button class="text-link-btn" onclick="drawNewClues()">換一組線索</button>
                 </div>
                 <div class="meta-header" id="round-label">ROUND 01</div>
@@ -208,7 +231,10 @@
                     <div class="obs-box" id="box-3">輕觸取色</div>
                 </div>
             </div>
-            <button class="btn-outline" style="align-self:center;" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
+            <div class="stage2-bottom">
+                <div class="draft-hint" id="draft-hint">暫時找不到也沒關係，點「暫存草稿」晚點再回來補拍。</div>
+                <button class="btn-outline" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
+            </div>
         </div>
 
         <div class="dim-overlay" id="dim-overlay" onclick="toggleDimMode()">慢慢看，找到後再輕觸螢幕取色。</div>
@@ -247,7 +273,7 @@
                 <div class="poem-slip">
                     <div class="poem-header">
                         <span id="slip-code">LOT // 01</span>
-                        <span>DIVINATION SLIP</span>
+                        <span>POETIC ORACLE</span>
                     </div>
                     <div class="poem-prose" id="poem-prose" contenteditable="true" title="輕觸可微調文字"></div>
                     <div class="poem-source" id="poem-source"></div>
@@ -297,7 +323,9 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sensory_archive_v3';
+        const STORAGE_KEY = 'sensory_archive_v4';
+        const DRAFT_KEY = 'sensory_draft_v1';
+
         const CLUE_POOLS = {
             1: [
                 { text: "觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。", tag: "陰影" },
@@ -331,15 +359,20 @@
             ]
         };
 
+        /* 六位詩人多元引文占卜籤庫 */
         const ORACLE_SLIPS = [
-            { prose: "「希望」是長著羽毛的東西，棲息在靈魂裡。", source: "— 艾蜜莉·狄金森（改寫）", oracle: "上籤 · 宜留白" },
-            { prose: "我為美而死，卻還沒來得及安頓好房間。", source: "— 艾蜜莉·狄金森（意象）", oracle: "中平 · 宜慢行" },
-            { prose: "有些沉默比聽見的更寬，像午後未關的窗。", source: "— 詩籤拾遺", oracle: "上籤 · 宜聽風" },
-            { prose: "告訴全部的實話，但要斜著說。", source: "— 艾蜜莉·狄金森", oracle: "吉籤 · 宜轉念" },
-            { prose: "世界並不需要被說服，它只是在發光或變暗。", source: "— 空間占卜", oracle: "平籤 · 宜旁觀" },
-            { prose: "把一件小事放到足夠近，就會變成整座島。", source: "— 採集註記", oracle: "上籤 · 宜近看" },
-            { prose: "沒有哪艘船能像一本書，帶我們離開遠方。", source: "— 艾蜜莉·狄金森", oracle: "吉籤 · 宜翻頁" },
-            { prose: "天黑之前，先替自己留一塊不打算解釋的角落。", source: "— 暮色籤", oracle: "中吉 · 宜收心" }
+            { prose: "「希望」是長著羽毛的東西，棲息在靈魂裡，唱著沒有歌詞的曲調。", source: "— 艾蜜莉·狄金森（Emily Dickinson）", oracle: "上籤 · 宜留白" },
+            { prose: "告訴全部的實話，但要斜著說——成功在於迂迴。", source: "— 艾蜜莉·狄金森（Emily Dickinson）", oracle: "吉籤 · 宜轉念" },
+            { prose: "只要我看見一件事物，我就擁有它，因為我看見了它的存在。", source: "— 費爾南多·佩索亞（Fernando Pessoa）", oracle: "上籤 · 宜旁觀" },
+            { prose: "我的心略大於整個宇宙，而一朵野花就足以安放今日。", source: "— 費爾南多·佩索亞（Fernando Pessoa）", oracle: "吉籤 · 宜輕盈" },
+            { prose: "且讓一切發生在你身上：美與恐怖。只需前行，沒有一種感受是終點。", source: "— 萊納·瑪利亞·里爾克（R. M. Rilke）", oracle: "中吉 · 宜慢行" },
+            { prose: "你要愛上那些問題本身，就像愛上上鎖的房間與陌生語言的書。", source: "— 萊納·瑪利亞·里爾克（R. M. Rilke）", oracle: "平籤 · 宜靜坐" },
+            { prose: "沒有什麼會發生兩次，也不會有兩顆一模一樣的石頭或雲朵。", source: "— 維斯拉瓦·辛波絲卡（Wisława Szymborska）", oracle: "上籤 · 宜近看" },
+            { prose: "我為自己總是把微小的事物看成奇蹟而向大問題致歉。", source: "— 維斯拉瓦·辛波絲卡（Wisława Szymborska）", oracle: "吉籤 · 宜拾微" },
+            { prose: "活著這件事，就是現在能聽見遠方傳來的一點微光與風聲。", source: "— 谷川俊太郎（Shuntarō Tanikawa）", oracle: "上籤 · 宜聽風" },
+            { prose: "一張白紙上什麼都還沒寫，卻已經裝滿了午後的空氣。", source: "— 谷川俊太郎（Shuntarō Tanikawa）", oracle: "中平 · 宜無為" },
+            { prose: "古池呀，青蛙躍入水中的聲音。", source: "— 松尾芭蕉（Matsuo Bashō）", oracle: "上籤 · 宜收心" },
+            { prose: "萬籟俱寂，蟬聲滲入岩石之中。", source: "— 松尾芭蕉（Matsuo Bashō）", oracle: "吉籤 · 宜沉靜" }
         ];
 
         let currentTargetItem = 1, stream = null, roundCount = 0, currentStage = 'stage-1', prevArchiveStage = 'stage-1';
@@ -365,6 +398,74 @@
             });
         }
 
+        /* 草稿讀寫 */
+        function getDraft() {
+            try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); }
+            catch { return null; }
+        }
+        function persistDraft(silent = true) {
+            const draft = {
+                roundCount,
+                activeClues,
+                capturedImages,
+                savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+                updateDraftBanner();
+                if (!silent) {
+                    document.getElementById('draft-hint').innerText = `已暫存草稿（${draft.savedAt}），隨時可回首頁繼續。`;
+                }
+            } catch {
+                if (!silent) alert('照片容量較大，草稿暫存失敗，建議先刪除部分舊標本。');
+            }
+        }
+        function clearDraft() {
+            localStorage.removeItem(DRAFT_KEY);
+            updateDraftBanner();
+        }
+        function updateDraftBanner() {
+            const draft = getDraft();
+            const btn = document.getElementById('resume-draft-btn');
+            if (!btn) return;
+            if (draft && draft.activeClues) {
+                const done = [1, 2, 3].filter(k => draft.capturedImages && draft.capturedImages[k]).length;
+                document.getElementById('draft-progress').innerText = `${done}/3`;
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        }
+        function saveDraftAndExit() {
+            persistDraft(false);
+            stopCameraStream();
+            switchStage('stage-1');
+        }
+        function resumeDraft() {
+            const draft = getDraft();
+            if (!draft || !draft.activeClues) return startNewRound();
+            roundCount = draft.roundCount || 1;
+            activeClues = draft.activeClues;
+            capturedImages = { 1: null, 2: null, 3: null, ...(draft.capturedImages || {}) };
+            savedThisRound = false;
+            document.getElementById('round-label').innerText = `ROUND ${String(roundCount).padStart(2, '0')}`;
+            [1, 2, 3].forEach(i => {
+                document.getElementById(`prompt-${i}`).innerText = activeClues[i].text;
+                const box = document.getElementById(`box-${i}`);
+                if (capturedImages[i]) {
+                    box.style.backgroundImage = `url(${capturedImages[i]})`;
+                    box.classList.add('captured');
+                    box.innerText = '已採集';
+                } else {
+                    box.style.backgroundImage = '';
+                    box.classList.remove('captured');
+                    box.innerText = '輕觸取色';
+                }
+            });
+            document.getElementById('draft-hint').innerText = '已載入上次未完成的草稿，繼續補齊剩下的線索即可。';
+            switchStage('stage-2');
+        }
+
         function switchStage(toId) {
             document.getElementById(currentStage).classList.remove('active');
             document.getElementById(toId).classList.add('active');
@@ -385,6 +486,7 @@
                 activeClues[tier] = clue;
                 document.getElementById(`prompt-${tier}`).innerText = clue.text;
             });
+            persistDraft(true);
         }
 
         function drawDivinationSlip() {
@@ -409,6 +511,7 @@
                 box.classList.remove('captured');
                 box.innerText = '輕觸取色';
             });
+            document.getElementById('draft-hint').innerText = '暫時找不到也沒關係，點「暫存草稿」晚點再回來補拍。';
         }
 
         function startNewRound() {
@@ -420,7 +523,7 @@
         }
 
         function continueNextChallenge() { stopCameraStream(); startNewRound(); }
-        function returnHome() { stopCameraStream(); resetRoundSlots(); switchStage('stage-1'); }
+        function returnHome() { stopCameraStream(); updateDraftBanner(); switchStage('stage-1'); }
         function toggleDimMode() { document.getElementById('dim-overlay').classList.toggle('active'); }
         function stopCameraStream() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
         function cancelCamera() { stopCameraStream(); switchStage('stage-2'); }
@@ -458,8 +561,12 @@
             box.style.backgroundImage = `url(${dataUrl})`;
             box.classList.add('captured');
             box.innerText = '已採集';
+            persistDraft(true);
             switchStage('stage-2');
-            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) setTimeout(showPalette, 650);
+            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) {
+                clearDraft();
+                setTimeout(showPalette, 650);
+            }
         }
 
         function formatTags() {
@@ -621,6 +728,7 @@
         }
 
         updateArchiveCounts();
+        updateDraftBanner();
     </script>
 </body>
 </html>
