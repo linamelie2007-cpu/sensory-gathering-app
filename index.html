@@ -46,7 +46,7 @@
             transform: translate(-50%, -50%) rotate(-1.5deg);
             padding: 8px 16px;
             border: 1.5px solid var(--btn-border);
-            background: rgba(232, 231, 228, 0.86);
+            background: rgba(232, 231, 228, 0.88);
             color: var(--text-dark);
             font-family: var(--font-serif);
             font-size: clamp(0.88rem, 3.6vw, 1.04rem);
@@ -57,23 +57,38 @@
             box-shadow: inset 0 0 0 1px rgba(36, 36, 34, 0.14);
         }
         .cta-stamp:active { transform: translate(-50%, -50%) scale(0.97) rotate(-1.5deg); }
+        .home-archive-btn {
+            position: absolute;
+            top: calc(env(safe-area-inset-top) + 14px);
+            left: 16px;
+            padding: 6px 12px;
+            border: 1px solid rgba(36, 36, 34, 0.45);
+            background: rgba(232, 231, 228, 0.85);
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+        }
 
-        /* 階段 2～4 */
-        .sub-stage { padding: calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); justify-content: space-between; flex: 1; }
-        .top-bar { display: flex; justify-content: space-between; align-items: center; }
+        /* 階段 2～5 */
+        .sub-stage { padding: calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 24px); justify-content: space-between; flex: 1; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .top-actions { display: flex; gap: 12px; align-items: center; }
         .meta-header { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-light); text-align: right; font-family: var(--font-mono); }
-        .reroll-btn {
+        .text-link-btn {
             background: none; border: none; border-bottom: 1px solid #B8B8B2;
-            font-family: var(--font-serif); font-size: 0.72rem; color: var(--text-light);
+            font-family: var(--font-serif); font-size: 0.74rem; color: var(--text-dark);
             letter-spacing: 0.08em; cursor: pointer; padding-bottom: 2px;
         }
-        .obs-list { display: flex; flex-direction: column; gap: 24px; margin: 20px 0; flex: 1; justify-content: center; }
+        .obs-list { display: flex; flex-direction: column; gap: 22px; margin: 18px 0; flex: 1; justify-content: center; }
         .obs-item { display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
         .obs-ratio { font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-light); }
         .obs-prompt { font-size: 0.92rem; line-height: 1.65; }
         .obs-box { height: 56px; border: 1px dashed #B8B8B2; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--text-light); background-size: cover; background-position: center; }
         .obs-box.captured { border-style: solid; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-        .btn-outline { padding: 12px 22px; border: 1px solid var(--text-dark); background: transparent; color: var(--text-dark); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; align-self: center; }
+        .btn-outline { padding: 11px 20px; border: 1px solid var(--text-dark); background: transparent; color: var(--text-dark); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; }
+        .btn-primary { padding: 12px 22px; border: 1.5px solid var(--text-dark); background: var(--text-dark); color: var(--bg-color); font-family: var(--font-serif); letter-spacing: 0.14em; cursor: pointer; }
         .dim-overlay { position: fixed; inset: 0; background: var(--dim-bg); color: #9A9A94; display: none; align-items: center; justify-content: center; z-index: 100; letter-spacing: 0.14em; }
         .dim-overlay.active { display: flex; }
         .camera-viewfinder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -82,29 +97,54 @@
         .shutter-btn { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--text-dark); background: transparent; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
         .shutter-btn-inner { width: 48px; height: 48px; border-radius: 50%; background: var(--text-dark); }
         .result-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .palette-card { width: 240px; height: 350px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .palette-card { width: 230px; height: 320px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
         .palette-tier { width: 100%; background-size: cover; background-position: center; }
         .t-50 { height: 50%; background-color: #555A5D; }
         .t-30 { height: 30%; background-color: #C0B09A; }
         .t-20 { height: 20%; background-color: #B25A38; }
-        .palette-meta { width: 240px; margin-top: 12px; display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
-        .action-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; }
+        .palette-meta { width: 230px; margin-top: 10px; display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-light); font-family: var(--font-mono); gap: 8px; }
+        .action-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; }
         .action-btn { background: none; border: none; border-bottom: 1px solid var(--text-dark); padding: 6px 2px; font-family: var(--font-serif); font-size: 0.82rem; cursor: pointer; }
+        .end-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+        /* 標本冊列表 */
+        .archive-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; align-content: start; }
+        .archive-card { border: 1px solid #C9C8C3; background: rgba(255,255,255,0.45); padding: 8px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+        .archive-mini { width: 100%; height: 132px; display: flex; flex-direction: column; overflow: hidden; }
+        .archive-mini div { width: 100%; background-size: cover; background-position: center; }
+        .archive-mini .m-50 { height: 50%; }
+        .archive-mini .m-30 { height: 30%; }
+        .archive-mini .m-20 { height: 20%; }
+        .archive-date { font-size: 0.64rem; font-family: var(--font-mono); color: var(--text-light); }
+        .archive-tag { font-size: 0.72rem; color: var(--text-dark); line-height: 1.4; }
+        .archive-empty { grid-column: 1 / -1; text-align: center; color: var(--text-light); font-size: 0.88rem; margin-top: 48px; line-height: 1.8; }
+
+        /* 燈箱檢視 */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(30, 30, 28, 0.72); display: none; align-items: center; justify-content: center; z-index: 120; padding: 20px; }
+        .modal-backdrop.active { display: flex; }
+        .modal-box { width: 100%; max-width: 340px; background: var(--bg-color); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+        .modal-actions { display: flex; justify-content: space-between; gap: 10px; }
     </style>
 </head>
 <body>
     <div class="app-container">
+        <!-- 階段 1：海報首頁 -->
         <div class="stage active" id="stage-1">
             <div class="poster-wrap">
+                <button class="home-archive-btn" onclick="openArchive('stage-1')">標本冊 (<span id="home-count">0</span>)</button>
                 <img src="poster-bg.jpg.jpeg" alt="感官減負 · 空間採集簿">
-                <button class="cta-stamp" onclick="goToStage2()">領取今日觀察線索</button>
+                <button class="cta-stamp" onclick="startNewRound()">領取今日觀察線索</button>
             </div>
         </div>
 
+        <!-- 階段 2：觀察任務 -->
         <div class="stage sub-stage" id="stage-2">
             <div class="top-bar">
-                <button class="reroll-btn" onclick="drawNewClues()">換一組線索</button>
-                <div class="meta-header">01 / 03 GATHERING ROOM STILLS</div>
+                <div class="top-actions">
+                    <button class="text-link-btn" onclick="openArchive('stage-2')">標本冊 (<span id="stage2-count">0</span>)</button>
+                    <button class="text-link-btn" onclick="drawNewClues()">換一組線索</button>
+                </div>
+                <div class="meta-header" id="round-label">ROUND 01</div>
             </div>
             <div class="obs-list">
                 <div class="obs-item" onclick="openCamera(1)">
@@ -123,13 +163,17 @@
                     <div class="obs-box" id="box-3">輕觸取色</div>
                 </div>
             </div>
-            <button class="btn-outline" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
+            <button class="btn-outline" style="align-self:center;" onclick="toggleDimMode()">暫時暗屏，起身走走</button>
         </div>
 
         <div class="dim-overlay" id="dim-overlay" onclick="toggleDimMode()">慢慢看，找到後再輕觸螢幕取色。</div>
 
+        <!-- 階段 3：相機取景 -->
         <div class="stage sub-stage" id="stage-3">
-            <div class="meta-header" id="cam-header">MACRO CAPTURE // 50%</div>
+            <div class="top-bar">
+                <button class="text-link-btn" onclick="cancelCamera()">返回線索</button>
+                <div class="meta-header" id="cam-header">MACRO CAPTURE // 50%</div>
+            </div>
             <div class="camera-viewfinder">
                 <div class="viewfinder-frame"><video id="video" autoplay playsinline class="video-element"></video></div>
                 <input type="file" id="file-fallback" accept="image/*" style="display:none;" onchange="handleFallbackImage(event)">
@@ -138,8 +182,12 @@
             <div class="meta-header" onclick="triggerFallback()">TOUCH TO SNAP (OR UPLOAD)</div>
         </div>
 
+        <!-- 階段 4：色票結果 -->
         <div class="stage sub-stage" id="stage-4">
-            <div class="meta-header">ROOM GATHERING COMPLETE</div>
+            <div class="top-bar">
+                <button class="text-link-btn" onclick="openArchive('stage-4')">標本冊 (<span id="stage4-count">0</span>)</button>
+                <div class="meta-header">ROOM GATHERING COMPLETE</div>
+            </div>
             <div class="result-container">
                 <div class="palette-card">
                     <div class="palette-tier t-50" id="tier-1"></div>
@@ -150,16 +198,47 @@
                     <div id="current-date">2026.12.21</div>
                     <div id="palette-tags">50% 陰影 · 30% 織物 · 20% 微光</div>
                 </div>
+                <div class="action-row" style="width:230px;">
+                    <button class="action-btn" onclick="downloadCard()">下載圖卡</button>
+                    <button class="action-btn" id="save-btn" onclick="saveToLocal()">收進標本冊</button>
+                </div>
             </div>
-            <div class="action-row">
-                <button class="action-btn" onclick="downloadCard()">下載色票圖卡</button>
-                <button class="action-btn" onclick="saveToLocal()">收進本地標本冊</button>
-                <button class="action-btn" onclick="restart()">重新觀察</button>
+            <div class="end-actions">
+                <button class="btn-primary" onclick="continueNextChallenge()">繼續挑戰下一題目</button>
+                <button class="btn-outline" style="width:100%;" onclick="returnHome()">回首頁</button>
+            </div>
+        </div>
+
+        <!-- 階段 5：本地標本冊（收藏庫） -->
+        <div class="stage sub-stage" id="stage-5">
+            <div class="top-bar">
+                <button class="text-link-btn" onclick="closeArchive()">返回</button>
+                <div class="meta-header">SPECIMEN ARCHIVE</div>
+            </div>
+            <div class="archive-list" id="archive-list"></div>
+            <button class="btn-primary" onclick="continueNextChallenge()">開始新一輪觀察</button>
+        </div>
+    </div>
+
+    <!-- 單筆標本檢視 -->
+    <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="palette-card" style="width:100%;height:280px;box-shadow:none;">
+                <div class="palette-tier t-50" id="modal-t1"></div>
+                <div class="palette-tier t-30" id="modal-t2"></div>
+                <div class="palette-tier t-20" id="modal-t3"></div>
+            </div>
+            <div class="archive-date" id="modal-date"></div>
+            <div class="archive-tag" id="modal-tags"></div>
+            <div class="modal-actions">
+                <button class="action-btn" style="color:#8C3B2B;border-color:#8C3B2B;" onclick="deleteCurrentSpecimen()">刪除這筆</button>
+                <button class="action-btn" onclick="closeModal()">關閉</button>
             </div>
         </div>
     </div>
 
     <script>
+        const STORAGE_KEY = 'sensory_archive_v1';
         const CLUE_POOLS = {
             1: [
                 { text: "觀察此刻牆角或家具背後的陰影深淺，在房間裡找一樣顏色最接近那片陰影的東西。", tag: "陰影" },
@@ -193,17 +272,38 @@
             ]
         };
 
-        let currentTargetItem = 1, stream = null;
-        const capturedImages = { 1: null, 2: null, 3: null };
-        const lastIndexes = { 1: -1, 2: -1, 3: -1 };
+        let currentTargetItem = 1, stream = null, roundCount = 0, currentStage = 'stage-1', prevArchiveStage = 'stage-1';
+        let capturedImages = { 1: null, 2: null, 3: null };
+        let lastIndexes = { 1: -1, 2: -1, 3: -1 };
         let activeClues = { 1: null, 2: null, 3: null };
+        let savedThisRound = false, activeModalId = null;
+
+        function getArchive() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+            catch { return []; }
+        }
+        function setArchive(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateArchiveCounts();
+        }
+        function updateArchiveCounts() {
+            const n = getArchive().length;
+            ['home-count', 'stage2-count', 'stage4-count'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = n;
+            });
+        }
+
+        function switchStage(toId) {
+            document.getElementById(currentStage).classList.remove('active');
+            document.getElementById(toId).classList.add('active');
+            currentStage = toId;
+        }
 
         function pickRandomClue(tier) {
             const pool = CLUE_POOLS[tier];
             let idx = Math.floor(Math.random() * pool.length);
-            if (pool.length > 1 && idx === lastIndexes[tier]) {
-                idx = (idx + 1) % pool.length;
-            }
+            if (pool.length > 1 && idx === lastIndexes[tier]) idx = (idx + 1) % pool.length;
             lastIndexes[tier] = idx;
             return pool[idx];
         }
@@ -216,20 +316,46 @@
             });
         }
 
-        const switchStage = (fromId, toId) => {
-            document.getElementById(fromId).classList.remove('active');
-            document.getElementById(toId).classList.add('active');
-        };
-        const goToStage2 = () => {
+        function resetRoundSlots() {
+            capturedImages = { 1: null, 2: null, 3: null };
+            savedThisRound = false;
+            const saveBtn = document.getElementById('save-btn');
+            if (saveBtn) { saveBtn.innerText = '收進標本冊'; saveBtn.disabled = false; }
+            [1, 2, 3].forEach(i => {
+                const box = document.getElementById(`box-${i}`);
+                box.style.backgroundImage = '';
+                box.classList.remove('captured');
+                box.innerText = '輕觸取色';
+            });
+        }
+
+        function startNewRound() {
+            roundCount += 1;
+            document.getElementById('round-label').innerText = `ROUND ${String(roundCount).padStart(2, '0')}`;
+            resetRoundSlots();
             drawNewClues();
-            switchStage('stage-1', 'stage-2');
-        };
-        const toggleDimMode = () => document.getElementById('dim-overlay').classList.toggle('active');
+            switchStage('stage-2');
+        }
+
+        function continueNextChallenge() {
+            stopCameraStream();
+            startNewRound();
+        }
+
+        function returnHome() {
+            stopCameraStream();
+            resetRoundSlots();
+            switchStage('stage-1');
+        }
+
+        function toggleDimMode() { document.getElementById('dim-overlay').classList.toggle('active'); }
+        function stopCameraStream() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+        function cancelCamera() { stopCameraStream(); switchStage('stage-2'); }
 
         async function openCamera(itemIndex) {
             currentTargetItem = itemIndex;
             document.getElementById('cam-header').innerText = `MACRO CAPTURE // ${itemIndex === 1 ? '50%' : itemIndex === 2 ? '30%' : '20%'}`;
-            switchStage('stage-2', 'stage-3');
+            switchStage('stage-3');
             try {
                 stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
                 document.getElementById('video').srcObject = stream;
@@ -242,6 +368,7 @@
             const reader = new FileReader();
             reader.onload = ev => saveCapturedData(ev.target.result);
             reader.readAsDataURL(file);
+            e.target.value = '';
         }
         function capturePhoto() {
             const video = document.getElementById('video');
@@ -249,8 +376,8 @@
             const size = Math.min(video.videoWidth || 600, video.videoHeight || 600);
             canvas.width = size; canvas.height = size;
             canvas.getContext('2d').drawImage(video, 0, 0, size, size);
-            if (stream) stream.getTracks().forEach(t => t.stop());
-            saveCapturedData(canvas.toDataURL('image/jpeg', 0.9));
+            stopCameraStream();
+            saveCapturedData(canvas.toDataURL('image/jpeg', 0.85));
         }
         function saveCapturedData(dataUrl) {
             capturedImages[currentTargetItem] = dataUrl;
@@ -258,18 +385,24 @@
             box.style.backgroundImage = `url(${dataUrl})`;
             box.classList.add('captured');
             box.innerText = '已採集';
-            switchStage('stage-3', 'stage-2');
-            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) setTimeout(showPalette, 700);
+            switchStage('stage-2');
+            if (capturedImages[1] && capturedImages[2] && capturedImages[3]) setTimeout(showPalette, 650);
         }
+
+        function formatTags() {
+            return `50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`;
+        }
+
         function showPalette() {
             document.getElementById('tier-1').style.backgroundImage = `url(${capturedImages[1]})`;
             document.getElementById('tier-2').style.backgroundImage = `url(${capturedImages[2]})`;
             document.getElementById('tier-3').style.backgroundImage = `url(${capturedImages[3]})`;
             const now = new Date();
             document.getElementById('current-date').innerText = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-            document.getElementById('palette-tags').innerText = `50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`;
-            switchStage('stage-2', 'stage-4');
+            document.getElementById('palette-tags').innerText = formatTags();
+            switchStage('stage-4');
         }
+
         async function downloadCard() {
             const canvas = document.createElement('canvas');
             canvas.width = 900; canvas.height = 1350;
@@ -290,30 +423,86 @@
             }
             ctx.fillStyle = '#8A8A84';
             ctx.font = '24px "Courier New", monospace';
+            ctx.textAlign = 'left';
             ctx.fillText(document.getElementById('current-date').innerText, 90, 1215);
             ctx.textAlign = 'right';
-            ctx.fillText(`50% ${activeClues[1].tag} · 30% ${activeClues[2].tag} · 20% ${activeClues[3].tag}`, 810, 1215);
-
+            ctx.fillText(formatTags(), 810, 1215);
             const a = document.createElement('a');
             a.download = `sensory-palette-${Date.now()}.png`;
             a.href = canvas.toDataURL('image/png');
             a.click();
         }
+
         function saveToLocal() {
-            localStorage.setItem('saved_specimen_' + Date.now(), JSON.stringify({
-                images: capturedImages,
-                clues: activeClues
-            }));
-            alert('已收進本地標本冊。');
-        }
-        function restart() {
-            capturedImages[1] = capturedImages[2] = capturedImages[3] = null;
-            [1, 2, 3].forEach(i => {
-                const box = document.getElementById(`box-${i}`);
-                box.style.backgroundImage = ''; box.classList.remove('captured'); box.innerText = '輕觸取色';
+            if (savedThisRound) return;
+            const list = getArchive();
+            list.unshift({
+                id: 'sp_' + Date.now(),
+                date: document.getElementById('current-date').innerText,
+                tags: formatTags(),
+                images: { ...capturedImages }
             });
-            switchStage('stage-4', 'stage-1');
+            try {
+                setArchive(list.slice(0, 20));
+                savedThisRound = true;
+                const saveBtn = document.getElementById('save-btn');
+                saveBtn.innerText = '已收進標本冊';
+                saveBtn.disabled = true;
+            } catch {
+                alert('本機儲存空間已滿，可先刪除部分舊標本。');
+            }
         }
+
+        function openArchive(fromStage) {
+            prevArchiveStage = fromStage;
+            renderArchive();
+            switchStage('stage-5');
+        }
+        function closeArchive() { switchStage(prevArchiveStage); }
+
+        function renderArchive() {
+            const list = getArchive();
+            const container = document.getElementById('archive-list');
+            if (!list.length) {
+                container.innerHTML = '<div class="archive-empty">還沒有收錄任何標本。<br>完成一組觀察後，就能在這裡翻閱。</div>';
+                return;
+            }
+            container.innerHTML = list.map(item => `
+                <div class="archive-card" onclick="openModal('${item.id}')">
+                    <div class="archive-mini">
+                        <div class="m-50" style="background-image:url('${item.images[1] || ''}')"></div>
+                        <div class="m-30" style="background-image:url('${item.images[2] || ''}')"></div>
+                        <div class="m-20" style="background-image:url('${item.images[3] || ''}')"></div>
+                    </div>
+                    <div class="archive-date">${item.date}</div>
+                    <div class="archive-tag">${item.tags}</div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(id) {
+            const item = getArchive().find(x => x.id === id);
+            if (!item) return;
+            activeModalId = id;
+            document.getElementById('modal-t1').style.backgroundImage = `url(${item.images[1] || ''})`;
+            document.getElementById('modal-t2').style.backgroundImage = `url(${item.images[2] || ''})`;
+            document.getElementById('modal-t3').style.backgroundImage = `url(${item.images[3] || ''})`;
+            document.getElementById('modal-date').innerText = item.date;
+            document.getElementById('modal-tags').innerText = item.tags;
+            document.getElementById('modal-backdrop').classList.add('active');
+        }
+        function closeModal() {
+            activeModalId = null;
+            document.getElementById('modal-backdrop').classList.remove('active');
+        }
+        function deleteCurrentSpecimen() {
+            if (!activeModalId) return;
+            setArchive(getArchive().filter(x => x.id !== activeModalId));
+            closeModal();
+            renderArchive();
+        }
+
+        updateArchiveCounts();
     </script>
 </body>
 </html>
